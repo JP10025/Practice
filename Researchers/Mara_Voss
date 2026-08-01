@@ -1,0 +1,52 @@
+class MaraVoss:
+    def __init__(self):
+        self.name = "Mara Voss"
+
+        # Stats
+        self.communication = 1
+        self.documentation = 3
+        self.observation = 4
+        self.movement = 3
+        self.weapon_skill = 4
+        self.stealth = 3
+        self.health = 145
+
+        # Ability settings
+        self.overly_observant_active = False
+        self.overly_observant_time = 0
+        self.overly_observant_cooldown = 0
+
+    # Active Ability
+    def overly_observant(self):
+        if self.overly_observant_cooldown > 0:
+            print("Overly Observant is on cooldown!")
+            return
+
+        print("Mara: Stop. Something doesn't add up.")
+
+        # Increase Observation by 50%
+        self.observation *= 1.5
+
+        self.overly_observant_active = True
+        self.overly_observant_time = 10
+
+        print("Observation increased by 50% for 10 seconds.")
+
+        self.overly_observant_cooldown = 45
+
+    # Update timers
+    def update(self):
+        if self.overly_observant_cooldown > 0:
+            self.overly_observant_cooldown -= 1
+
+        if self.overly_observant_active:
+            self.overly_observant_time -= 1
+
+            if self.overly_observant_time <= 0:
+
+                # Remove the boost
+                self.observation /= 1.5
+
+                self.overly_observant_active = False
+
+                print("Overly Observant has ended.")

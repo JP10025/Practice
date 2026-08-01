@@ -1,0 +1,50 @@
+class ElearWren:
+    def __init__(self):
+        self.name = "Elear Wren"
+
+        # Stats
+        self.communication = 5
+        self.documentation = 5
+        self.observation = 3
+        self.movement = 3
+        self.weapon_skill = 2
+        self.stealth = 1
+        self.health = 120
+
+        # Ability settings
+        self.food_time_cooldown = 0
+
+    # Active Ability
+    def food_time(self, teammate):
+
+        if self.food_time_cooldown > 0:
+            print("Food Time! is on cooldown!")
+            return
+
+        print("Elear: Here, eat up!")
+
+        # Heal teammate
+        teammate.health += 20
+
+        # Prevent healing above max health
+        if teammate.health > teammate.max_health:
+            teammate.health = teammate.max_health
+
+        print(teammate.name, "healed for 20 Health!")
+
+        self.food_time_cooldown = 60
+
+    # Update timers
+    def update(self):
+        if self.food_time_cooldown > 0:
+            self.food_time_cooldown -= 1
+
+def snack_stash(self, teammate):
+
+    if teammate.health < teammate.max_health:
+        teammate.health += 1
+
+        if teammate.health > teammate.max_health:
+            teammate.health = teammate.max_health
+
+import random

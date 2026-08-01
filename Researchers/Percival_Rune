@@ -1,0 +1,29 @@
+class PercivalRune:
+    def __init__(self):
+        self.name = "Percival Rune"
+
+        # Stats
+        self.communication = 4
+        self.documentation = 3
+        self.observation = 2
+        self.movement = 3
+        self.weapon_skill = 4
+        self.stealth = 2
+        self.health = 120
+
+    # Passive Ability
+    def secretly_cares(self, team_members):
+
+        print("Secretly Cares activates.")
+
+        for member in team_members:
+
+            # Heal injured teammates
+            if member.health < member.max_health:
+
+                member.health += 10
+
+                if member.health > member.max_health:
+                    member.health = member.max_health
+
+                print(member.name, "recovers 10 Health.")

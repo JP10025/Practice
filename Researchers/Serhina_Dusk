@@ -1,0 +1,45 @@
+class SerhinaDusk:
+    def __init__(self):
+        self.name = "Serhina Dusk"
+
+        # Stats
+        self.communication = 1
+        self.documentation = 2
+        self.observation = 3
+        self.movement = 5
+        self.weapon_skill = 5
+        self.stealth = 3
+        self.health = 150
+
+        # Passive Ability
+        self.chase_bonus = 0
+        self.chase_timer = 0
+
+    # Passive Ability
+    def zone_out(self):
+
+        # Add 1 second to chase timer
+        self.chase_timer += 1
+
+        # Every 10 seconds gain 5% speed
+        if self.chase_timer >= 10:
+
+            self.chase_timer = 0
+
+            if self.chase_bonus < 0.60:
+                self.chase_bonus += 0.05
+
+                if self.chase_bonus > 0.60:
+                    self.chase_bonus = 0.60
+
+        current_speed = self.movement * (1 + self.chase_bonus)
+
+        print(f"Zone Out: +{self.chase_bonus * 100:.0f}% Speed")
+        print(f"Current Speed: {current_speed}")
+
+    # Called when the chase ends
+    def stop_chase(self):
+        self.chase_bonus = 0
+        self.chase_timer = 0
+
+        print("Zone Out reset.")

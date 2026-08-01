@@ -1,0 +1,21 @@
+class TarzaVeil:
+    def __init__(self):
+        self.name = "Tarza Veil"
+
+        # Stats
+        self.communication = 3
+        self.documentation = 3
+        self.observation = 3
+        self.movement = 3
+        self.weapon_skill = 3
+        self.stealth = 3
+        self.health = 120
+
+    # Passive Ability
+    def getting_to_know_you(self, experiment):
+
+        # Increase honesty by 10%
+        experiment. honesty *= 1.10
+
+        print("Getting to Know You is active.")
+        print("Experiments are 10% more honest when asked non-personal questions.")

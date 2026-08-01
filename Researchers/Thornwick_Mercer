@@ -1,0 +1,64 @@
+class ThornwickMercer:
+    def __init__(self):
+        self.name = "Thornwick Mercer"
+
+        # Stats
+        self.communication = 1
+        self.documentation = 4
+        self.observation = 4
+        self.movement = 4
+        self.weapon_skill = 3
+        self.stealth = 2
+        self.health = 140
+
+        # Ability settings
+        self.dismiss_it_all_active = False
+        self.dismiss_it_all_time = 0
+        self.dismiss_it_all_cooldown = 0
+
+    # Active Ability
+    def dismiss_it_all(self):
+
+        if self.dismiss_it_all_cooldown > 0:
+            print("Dismiss It All is on cooldown!")
+            return
+
+        print("Thornwick: Not my problem anymore.")
+
+        # Apply debuffs
+        self.documentation *= 0.80
+        self.observation *= 0.80
+
+        # Apply speed boost
+        self.movement *= 1.50
+
+        self.dismiss_it_all_active = True
+        self.dismiss_it_all_time = 20
+
+        print("Documentation Skills decreased by 20%.")
+        print("Observation Capability decreased by 20%.")
+        print("Movement Speed increased by 50%.")
+
+    # Update timers
+    def update(self):
+
+        if self.dismiss_it_all_cooldown > 0:
+            self.dismiss_it_all_cooldown -= 1
+
+        if self.dismiss_it_all_active:
+            self.dismiss_it_all_time -= 1
+
+            if self.dismiss_it_all_time <= 0:
+
+                # Restore original stats
+                self.documentation /= 0.80
+                self.observation /= 0.80
+                self.movement /= 1.50
+
+                self.dismiss_it_all_active = False
+
+                # Start cooldown
+                self.dismiss_it_all_cooldown = 40
+
+                print("Dismiss It All has ended.")
+                print("Cooldown started.")

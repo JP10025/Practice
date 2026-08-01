@@ -1,0 +1,38 @@
+class VireVex:
+    def __init__(self):
+        self.name = "Vire Vex"
+
+        # Stats
+        self.communication = 4
+        self.documentation = 4
+        self.observation = 3
+        self.movement = 2
+        self.weapon_skill = 3
+        self.stealth = 2
+        self.health = 110
+
+        # Ability settings
+        self.manipulation_cooldown = 0
+
+    # Active Ability
+    def manipulation(self, experiment):
+
+        if self.manipulation_cooldown > 0:
+            print("Manipulation is on cooldown!")
+            return
+
+        print("Vire: Tell me now.")
+
+        # Get 3 true pieces of information
+        print("Information 1:", experiment.info1)
+        print("Information 2:", experiment.info2)
+        print("Information 3:", experiment.info3)
+
+        self.manipulation_cooldown = 60
+
+        print("3 pieces of truthful information collected.")
+
+    # Update timers
+    def update(self):
+        if self.manipulation_cooldown > 0:
+            self.manipulation_cooldown -= 1

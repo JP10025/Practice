@@ -1,0 +1,23 @@
+class SeleneBackwell:
+    def __init__(self):
+        self.name = "Selene Backwell"
+
+        # Stats
+        self.communication = 4
+        self.documentation = 2
+        self.observation = 3
+        self.movement = 4
+        self.weapon_skill = 3
+        self.stealth = 2
+        self.health = 120
+
+    # Passive Ability
+    def sleep_gas(self, experiment):
+
+        # Prevent extreme emotions
+        experiment.anger *= 0.80
+        experiment.sadness *= 0.80
+
+        print("Sleep Gas is active.")
+        print("A calming mist surrounds Selene.")
+        print("Experiments become less angry and less sad.")

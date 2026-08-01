@@ -1,0 +1,24 @@
+class IsoldeHolloway:
+    def __init__(self):
+        self.name = "Isolde Holloway"
+
+        # Base Stats
+        self.communication = 3
+        self.documentation = 3
+        self.observation = 3
+        self.movement = 3
+        self.weapon_skill = 3
+        self.stealth = 3
+        self.health = 120
+
+    # Passive Ability
+    def focused(self, isolde_count):
+
+        boost = isolde_count * 0.10
+
+        self.current_communication = self.communication * (1 + boost)
+        self.current_documentation = self.documentation * (1 + boost)
+
+        print(f"Focused: +{boost * 100:.0f}% bonus")
+        print("Communication:", self.current_communication)
+        print("Documentation:", self.current_documentation)
