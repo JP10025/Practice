@@ -1,0 +1,86 @@
+class Experiment:
+    def __init__(self):
+      self.name = "Experiment 243"
+
+      # Emotions
+      self.anger = 0
+      self.sadness = 5
+
+    def receive_candy(self):
+        self.anger *= 0.80
+        self.sadness *= 0.80
+        return f"{self.name}: 'Thanks, that helped a little.'"
+
+    def apply_emotion_change(self, question):
+        q = question.lower()
+
+        if q == "how are you?":
+            self.sadness -= 5
+        elif q == "how would you feel about changes?":
+            self.anger += 1
+        elif q == "what do you think about the researchers?":
+            self.anger -= 2
+            self.sadness -= 3
+        elif q == "what do you think about the experiments?":
+            self.anger -= 2
+            self.sadness += 2
+        elif q == "how did you end up here?":
+            self.anger += 8
+            self.sadness += 5
+        elif q == "what makes you feel safe?":
+            self.anger -= 2
+            self.sadness -= 2
+        elif q == "what are your abilities?":
+            self.anger += 1
+        elif q == "what triggers your fear, anger, or distress":
+            self.sadness += 6
+        elif q == "do you prefer to be alone or with others":
+            self.anger -= 3
+            self.sadness -= 2
+
+        self.anger = max(0, min(100, self.anger))
+        self.sadness = max(0, min(100, self.sadness))
+
+    def respond_to_question(self, question):
+        q = question.lower()
+
+        if q == "How are you?":
+            if self.anger or self.sadness >= 40:
+                return f"{self.name}: 'I feel like I'm going to cry.'"
+            if self.anger or self.sadness <= 39:
+                return f"{self.name}: 'I'm doing okay.'"
+
+        if q == "How would you feel about changes?":
+            if self.anger or self.sadness >= 40:
+                return f"{self.name}: 'I really don't like them.'"
+            if self.anger or self.sadness <= 39:
+                return f"{self.name}: 'If it means I get to see sissy or Mother then I love them.'"
+
+        if q == "What do you think about the researchers?":
+            if self.anger or self.sadness >= 40:
+                return f"{self.name}: 'I like them... just not you.'"
+            if self.anger or self.sadness <= 39:
+                return f"{self.name}: 'I like a lot of them. Your really nice too!.'"
+
+        if q == "What do you think about the experiments?":
+            if self.anger or self.sadness >= 40:
+                return f"{self.name}: 'I don't know how to feel about them.'"
+            if self.anger or self.sadness <= 39:
+                return f"{self.name}: 'I like sissy and Mother, and I like of like the few experiments Mother hangs around Mallow is the nicest... though Lyrin is close second.'"
+
+        if q == "How did you end up here?":
+            if self.anger or self.sadness >= 40:
+                return f"{self.name}: 'I don't want to talk about it.'"
+            if self.anger or self.sadness <= 39:
+                return f"{self.name}: 'I don't remember much... but they hurt sissy.'"  
+
+        if q == "What makes you feel safe?":
+            if self.anger or self.sadness >= 40:
+                return f"{self.name}: '...sissy.'"
+            if self.anger or self.sadness <= 39:
+                return f"{self.name}: 'When nice researchers come and visit me, and when I have sissy or Mother around.'"
+        if q == "What are your abilities?":
+            if self.anger or self.sadness >= 40:
+                return f"{self.name}: 'Sissy says to not tell you guys that if I don't trust you enough. I don't trust you enough.'"
+            if self.anger or self.sadness <= 39:
+                return f"{self.name}: 'I can shrink and grow.'"

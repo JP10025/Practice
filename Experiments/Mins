@@ -1,0 +1,94 @@
+class Experiment:
+    def __init__(self):
+        self.name = "Experiment 325"
+
+        # Emotions
+        self.anger = 15
+        self.sadness = 0
+
+    def apply_emotion_change(self, question):
+        q = question.lower()
+
+        if q == "How are you?":
+            self.sadness = 0
+        elif q == "How would you feel about changes?":
+            self.anger += 5
+        elif q == "What do you think about the researchers?":
+            self.anger += 6
+            self.sadness -= 2
+        elif q == "What do you think about the experiments?":
+            self.anger -= 3
+            self.sadness -= 4
+        elif q == "How did you end up here?":
+            self.anger += 4
+            self.sadness += 3
+        elif q == "What makes you feel safe?":
+            self.anger -= 5
+            self.sadness -= 2
+        elif q == "What are your abilities?":
+            self.anger += 5
+        elif q == "What triggers your fear, anger, or distress?":
+            self.anger += 5
+        elif q == "Do you prefer to be alone or with others?":
+            self.anger -= 7
+            self.sadness -= 8
+
+        self.anger = max(0, min(100, self.anger))
+        self.sadness = max(0, min(100, self.sadness))
+
+        def respond_to_question(self, question):
+                q = question.lower()
+        
+                if q == "How are you?":
+                    if self.anger or self.sadness >= 25:
+                        return f"{self.name}: 'Hungry'"
+                    if self.anger or self.sadness <= 24:
+                        return f"{self.name}: 'Well enough.'"
+        
+                if q == "How would you feel about changes?":
+                    if self.anger or self.sadness >= 25:
+                        return f"{self.name}: 'I would feel threatened.'"
+                    if self.anger or self.sadness <= 24:
+                        return f"{self.name}: 'I feel fine with changes.'"
+        
+                if q == "What do you think about the researchers?":
+                    if self.anger or self.sadness >= 25:
+                        return f"{self.name}: 'I don't like them.'"
+                    if self.anger or self.sadness <= 24:
+                        return f"{self.name}: 'I like Dr. Nathal.'"
+        
+                if q == "What do you think about the experiments?":
+                    if self.anger or self.sadness >= 25:
+                        return f"{self.name}: '...'"
+                    if self.anger or self.sadness <= 24:
+                        return f"{self.name}: 'I don't like them.'"
+        
+                if q == "How did you end up here?":
+                    if self.anger or self.sadness >= 25:
+                        return f"{self.name}: '...'"
+                    if self.anger or self.sadness <= 24:
+                        return f"{self.name}: 'Captured on a walk home.'"  
+        
+                if q == "What makes you feel safe?":
+                    if self.anger or self.sadness >= 25:
+                        return f"{self.name}: '..nothing'"
+                    if self.anger or self.sadness <= 24:
+                        return f"{self.name}: 'Dr. Nathal.'"
+        
+                if q == "What are your abilities?":
+                    if self.anger or self.sadness >= 25:
+                        return f"{self.name}: 'Wanna find out? Come into my room and I'll show you.'"
+                    if self.anger or self.sadness <= 24:
+                        return f"{self.name}: 'I have many abilities. My main one is my cocoons'"
+        
+                if q == "What triggers your fear, anger, or distress?":
+                    if self.anger or self.sadness >= 25:
+                        return f"{self.name}: 'The Guards.'"
+                    if self.anger or self.sadness <= 24:
+                        return f"{self.name}: 'When Dr. Nathal is not around or is hurt.'"   
+        
+                if q == "Do you prefer to be alone or with others?":
+                    if self.anger or self.sadness >= 25:
+                        return f"{self.name}: 'I prefer to be alone.'"
+                    if self.anger or self.sadness <= 24:
+                        return f"{self.name}: 'I prefer to be with Dr. Nathal... none others.'"

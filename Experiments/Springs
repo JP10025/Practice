@@ -1,0 +1,100 @@
+class Experiment:
+    def __init__(self):
+        self.name = "Experiment 061"
+
+        # Emotions
+        self.anger = 10
+        self.sadness = 0
+
+    def apply_emotion_change(self, question):
+        q = question.lower()
+
+        if q == "How are you?":
+            self.sadness -= 5
+        elif q == "How would you feel about changes?":
+            self.anger += 5
+        elif q == "What do you think about the researchers?":
+            self.anger += 3
+            self.sadness -= 2
+        elif q == "What do you think about the experiments?":
+            self.anger -= 2
+            self.sadness -= 2
+        elif q == "How did you end up here?":
+            self.anger += 4
+            self.sadness += 3
+        elif q == "What makes you feel safe?":
+            self.anger -= 2
+            self.sadness -= 2
+        elif q == "What are your abilities?":
+            self.anger += 4
+        elif q == "What triggers your fear, anger, or distress?":
+            self.anger += 8
+        elif q == "Do you prefer to be alone or with others?":
+            self.anger -= 1
+            self.sadness -= 1
+
+        self.anger = max(0, min(100, self.anger))
+        self.sadness = max(0, min(100, self.sadness))
+
+    def respond_to_question(self, question):
+        q = question.lower()
+
+        if q == "How are you?":
+            if self.anger >= 40 or self.sadness >= 40:
+                response = f"{self.name}: 'I'm here.'"
+            else:
+                response = f"{self.name}: 'Could be worse.'"
+
+        elif q == "How would you feel about changes?":
+            if self.anger >= 40 or self.sadness >= 40:
+                response = f"{self.name}: 'Couldn't care less.'"
+            else:
+                response = f"{self.name}: 'I like changes with plants.'"
+
+        elif q == "What do you think about the researchers?":
+            if self.anger >= 40 or self.sadness >= 40:
+                response = f"{self.name}: 'I want to kick them all.'"
+            else:
+                response = f"{self.name}: '...you not that bad... I wouldn't kick you.'"
+
+        elif q == "What do you think about the experiments?":
+            if self.anger >= 40 or self.sadness >= 40:
+                response = f"{self.name}: 'Depends.'"
+            else:
+                response = f"{self.name}: 'I like Mother... a-and Ember...'"
+
+        elif q == "How did you end up here?":
+            if self.anger >= 40 or self.sadness >= 40:
+                response = f"{self.name}: 'Don't remember.'"
+            else:
+                response = f"{self.name}: 'I wish I knew.'"
+
+        elif q == "What makes you feel safe?":
+            if self.anger >= 40 or self.sadness >= 40:
+                response = f"{self.name}: 'Being alone.'"
+            else:
+                response = f"{self.name}: 'Being near Mother... maybe near Ember too.'"
+
+        elif q == "What are your abilities?":
+            if self.anger >= 40 or self.sadness >= 40:
+                response = f"{self.name}: '... (thump)'"
+            else:
+                response = f"{self.name}: 'I can kick hard and hear good.'"
+
+        elif q == "What triggers your fear, anger, or distress?":
+            if self.anger >= 40 or self.sadness >= 40:
+                response = f"{self.name}: '...(thump)'"
+            else:
+                response = f"{self.name}: 'The metal doors...'"
+
+        elif q == "Do you prefer to be alone or with others?":
+            if self.anger >= 40 or self.sadness >= 40:
+                response = f"{self.name}: '...'"
+            else:
+                response = f"{self.name}: 'I like to be with Ember, Mother and Alin.'"
+
+        if response is None:
+            response = f"{self.name}: '...'"
+
+        self.apply_emotion_change(question)
+        return response

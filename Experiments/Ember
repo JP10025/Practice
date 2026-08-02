@@ -1,12 +1,42 @@
 class Experiment:
     def __init__(self):
-       self.name = "Ember"
+       self.name = "Experiment 185"
 
        # Emotions
        self.anger = 15
        self.sadness = 5
 
-    def respond_to_question(self, question):
+    def apply_emotion_change(self, question):
+        q = question.lower()
+
+        if q == "How are you?":
+            self.sadness -= 5
+        elif q == "How would you feel about changes?":
+            self.anger += 3
+        elif q == "What do you think about the researchers?":
+            self.anger += 5
+            self.sadness += 4
+        elif q == "What do you think about the experiments?":
+            self.anger -= 1
+            self.sadness -= 2
+        elif q == "How did you end up here?":
+            self.anger += 9
+            self.sadness += 4
+        elif q == "What makes you feel safe?":
+            self.anger -= 3
+            self.sadness -= 2
+        elif q == "What are your abilities?":
+            self.anger += 4
+        elif q == "What triggers your fear, anger, or distress?":
+            self.anger += 7
+        elif q == "Do you prefer to be alone or with others?":
+            self.anger -= 4
+            self.sadness -= 2
+
+        self.anger = max(0, min(100, self.anger))
+        self.sadness = max(0, min(100, self.sadness))
+
+def respond_to_question(self, question):
         q = question.lower()
 
         if q == "How are you?":
@@ -44,13 +74,14 @@ class Experiment:
                 return f"{self.name}: 'Not being here.'"
             if self.anger or self.sadness <= 49:
                 return f"{self.name}: 'I feel safe when I'm with my brother or with Mother, and when I have a soft blanket to hold.'"
+
         if q == "What are your abilities?":
             if self.anger or self.sadness >= 50:
                 return f"{self.name}: 'That isn't your business.'"
             if self.anger or self.sadness <= 49:
-                return f"{self.name}: 'I can make fire, and I can make things float.'"
+                return f"{self.name}: 'I can make fire.'"
 
-        if q == "what triggers your fear, anger, or distress?":
+        if q == "What triggers your fear, anger, or distress?":
             if self.anger or self.sadness >= 50:
                 return f"{self.name}: 'Why would I tell you that..?'"
             if self.anger or self.sadness <= 49:

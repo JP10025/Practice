@@ -1,0 +1,44 @@
+class Backpack:
+    MAX_PER_ITEM = 5
+
+    def __init__(self):
+        self.items = {}
+
+    def add_item(self, item_name, quantity=1):
+        if quantity < 1:
+            raise ValueError("Quantity must be at least 1")
+
+        current_quantity = self.items.get(item_name, 0)
+        new_total = current_quantity + quantity
+
+        if new_total > self.MAX_PER_ITEM:
+            return False
+
+        self.items[item_name] = new_total
+        return True
+
+    def remove_item(self, item_name, quantity=1):
+        if quantity < 1:
+            raise ValueError("Quantity must be at least 1")
+
+        if item_name not in self.items:
+            return False
+
+        current_quantity = self.items[item_name]
+        if quantity >= current_quantity:
+            del self.items[item_name]
+        else:
+            self.items[item_name] = current_quantity - quantity
+
+        return True
+
+    def get_quantity(self, item_name):
+        return self.items.get(item_name, 0)
+
+    def list_items(self):
+        return dict(self.items)
+
+    def __str__(self):
+        if not self.items:
+            return "Backpack is empty."
+        return str(self.list_items())
