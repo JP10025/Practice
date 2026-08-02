@@ -1,4 +1,4 @@
-class NytheraZale:
+class Head_Researcher:
     def __init__(self):
         self.name = "Nythera Zale"
 
@@ -37,7 +37,8 @@ class NytheraZale:
     # Passive Ability
     def get_it_told(self, experiment):
         experiment.cautious *= 1.05
-        experiment.honesty *= 1.15
+        experiment.anger *= .75
+        experiment.sadness *= .75
 
     # Update timers
     def update(self):

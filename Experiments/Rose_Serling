@@ -1,0 +1,66 @@
+class Experiment:
+    def __init__(self):
+        self.name = "Rose Serling"
+
+        # Emotions
+        self.anger = 5
+        self.sadness = 2
+        self.honesty = 0.5
+
+    def respond_to_question(self, question):
+        q = question.lower()
+
+        if q == "how are you":
+                    if self.anger >= 60 or self.sadness >= 60:
+                        return f"{self.name}: 'You know how I feel.'"
+                    if self.anger <= 50 or self.sadness <= 50:
+                        return f"{self.name}: 'Fine.'"
+        
+        if q == "How would you feel about changes":
+                    if self.anger >= 60 or self.sadness >= 60:
+                        return f"{self.name}: 'I don't like changes.'"
+                    if self.anger <= 50 or self.sadness <= 50:
+                        return f"{self.name}: 'I don't mind changes.'"
+                    
+        if q == "What do you think about the researchers":
+                    if self.anger >= 60 or self.sadness >= 60:
+                        return f"{self.name}: 'I don't like the researchers.'"
+                    if self.anger <= 50 or self.sadness <= 50:
+                        return f"{self.name}: 'I like the researchers.'"
+        
+        if q == "What do you think about the experiments":
+                    if self.anger >= 60 or self.sadness >= 60:
+                        return f"{self.name}: 'I don't like the older experiments.'"
+                    if self.anger <= 50 or self.sadness <= 50:
+                        return f"{self.name}: 'I like some newer and younger experiments they're usually sweethearts.'"
+
+        if q == "How did you end up here":
+                    if self.anger >= 60 or self.sadness >= 60:
+                        return f"{self.name}: 'I don't want to talk about it.'"
+                    if self.anger <= 50 or self.sadness <= 50:
+                        return f"{self.name}: 'I was captured taken after escaping a forest.'" 
+
+        if q == "What makes you feel safe":
+                    if self.anger >= 60 or self.sadness >= 60:
+                        return f"{self.name}: '...'"
+                    if self.anger <= 50 or self.sadness <= 50:
+                        return f"{self.name}: 'Being with soft stuff or my friends.'"  
+
+        if q == "What are your abilities":
+                    if self.anger >= 60 or self.sadness >= 60:
+                        return f"{self.name}: 'Why?'"
+                    if self.anger <= 50 or self.sadness <= 50:
+                        return f"{self.name}: 'I can create vines and vine creatures. Plus other abilities.'"   
+
+        if q == "What triggers your fear, anger, or distress":
+                    if self.anger >= 60 or self.sadness >= 60:
+                        return f"{self.name}: '...'"
+                    if self.anger <= 50 or self.sadness <= 50:
+                        return f"{self.name}: 'I don't like being alone or being in the dark.'"
+
+        if q == "Do you prefer to be alone or with others":
+                    if self.anger >= 60 or self.sadness >= 60:
+                        return f"{self.name}: 'I don't like being alone.'"
+                    if self.anger <= 50 or self.sadness <= 50:
+                        return f"{self.name}: 'I prefer to be with others.'"                                                      
+    

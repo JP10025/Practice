@@ -1,4 +1,5 @@
-class OrinVex:
+import random
+class Researcher:
     def __init__(self):
         self.name = "Orin Vex"
 

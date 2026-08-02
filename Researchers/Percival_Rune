@@ -1,4 +1,4 @@
-class PercivalRune:
+class Researcher:
     def __init__(self):
         self.name = "Percival Rune"
 

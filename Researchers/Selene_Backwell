@@ -1,4 +1,4 @@
-class SeleneBackwell:
+class Researcher:
     def __init__(self):
         self.name = "Selene Backwell"
 

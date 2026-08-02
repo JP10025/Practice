@@ -1,4 +1,4 @@
-class IrisSorn:
+class Head_Researcher:
     def __init__(self):
         self.name = "Iris Sorn"
 
@@ -57,7 +57,7 @@ if __name__ == '__main__':
             self.shutdown = False
             self.anger = 100
 
-    iris = IrisSorn()
+    iris = Head_Researcher()
     exp = DummyExperiment()
 
     print('Before comfort:', exp.calm, exp.hostile)

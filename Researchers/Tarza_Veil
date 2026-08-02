@@ -1,4 +1,4 @@
-class TarzaVeil:
+class Researcher:
     def __init__(self):
         self.name = "Tarza Veil"
 
@@ -12,10 +12,12 @@ class TarzaVeil:
         self.health = 120
 
     # Passive Ability
-    def getting_to_know_you(self, experiment):
-
-        # Increase honesty by 10%
-        experiment. honesty *= 1.10
-
+    def how_to_ask_questions(self, Experiment, question):
         print("Getting to Know You is active.")
-        print("Experiments are 10% more honest when asked non-personal questions.")
+        
+        if question is not None and question != "How did you end up here?" and question != "What triggers your fear, anger, or distress?":
+            Experiment.anger *= 0.80
+            Experiment.sadness *= 0.80
+            print("Boost active: Experiments are 20% calmer when asked non-personal questions.")
+        else:
+            print("Boost disabled: Personal question detected.")
