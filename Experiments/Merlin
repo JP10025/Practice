@@ -1,0 +1,90 @@
+class Experiment:
+    def __init__(self):
+        self.name = "Experiment 162"
+
+        self.anger = 15
+        self.sadness = 0
+
+    def apply_emotion_change(self, question):
+        q = question.lower()
+
+        if q == "How are you?":
+            self.sadness -= 5
+        elif q == "How would you feel about changes?":
+            self.anger = 0
+        elif q == "What do you think about the researchers?":
+            self.anger += 2
+        elif q == "What do you think about the experiments?":
+            self.anger += 5
+        elif q == "How did you end up here?":
+            self.anger = 0
+        elif q == "What makes you feel safe?":
+            self.anger -= 2
+            self.sadness += 7
+        elif q == "What are your abilities?":
+            self.anger -= 3
+        elif q == "What triggers your fear, anger, or distress?":
+            self.anger -= 3
+        elif q == "Do you prefer to be alone or with others?":
+            self.anger -= 3
+            self.sadness -= 1
+
+        self.anger = max(0, min(100, self.anger))
+        self.sadness = max(0, min(100, self.sadness))
+
+        def respond_to_question(self, question):
+                q = question.lower()
+        
+                if q == "How are you?":
+                    if self.anger or self.sadness >= 60:
+                        return f"{self.name}: '...'"
+                    if self.anger or self.sadness <= 59:
+                        return f"{self.name}: 'G-good thanks for asking'"
+        
+                if q == "How would you feel about changes?":
+                    if self.anger or self.sadness >= 60:
+                        return f"{self.name}: 'What changes..?'"
+                    if self.anger or self.sadness <= 59:
+                        return f"{self.name}: 'Changes in what?'"
+        
+                if q == "What do you think about the researchers?":
+                    if self.anger or self.sadness >= 60:
+                        return f"{self.name}: '(Owl screach).'"
+                    if self.anger or self.sadness <= 59:
+                        return f"{self.name}: 'I hate them. Your not that bad... yet.'"
+        
+                if q == "What do you think about the experiments?":
+                    if self.anger or self.sadness >= 60:
+                        return f"{self.name}: 'I hate them all.'"
+                    if self.anger or self.sadness <= 59:
+                        return f"{self.name}: 'I hate all of them that don't try to fight back... execpt Mother she's too nice... it's frustrating sometimes'"
+        
+                if q == "How did you end up here?":
+                    if self.anger or self.sadness >= 60:
+                        return f"{self.name}: 'You already know that.'"
+                    if self.anger or self.sadness <= 59:
+                        return f"{self.name}: 'You don't know? I was one of the few lab experiments that didn't die. They had a lot of us, but only a select few lived. I was the first to live even though another lab has a smaller number than mine and also lived, I was still the first she took longer to stabilize.'"  
+        
+                if q == "What makes you feel safe?":
+                    if self.anger or self.sadness >= 60:
+                        return f"{self.name}: 'Darkness.'"
+                    if self.anger or self.sadness <= 59:
+                        return f"{self.name}: 'The darkness. I like to hide in it you researchers can't see me well, but I can see you.'"
+        
+                if q == "What are your abilities?":
+                    if self.anger or self.sadness >= 60:
+                        return f"{self.name}: '...'"
+                    if self.anger or self.sadness <= 59:
+                        return f"{self.name}: 'I can look through the eyes of any owl, and make any mushroom release a poison in seconds.'"    
+        
+                if q == "What triggers your fear, anger, or distress?":
+                    if self.anger or self.sadness >= 60:
+                        return f"{self.name}: '...'"
+                    if self.anger or self.sadness <= 59:
+                        return f"{self.name}: 'Bright flashing lights and loud noises.'"   
+        
+                if q == "Do you prefer to be alone or with others?":
+                    if self.anger or self.sadness >= 60:
+                        return f"{self.name}: 'Alone.'"
+                    if self.anger or self.sadness <= 59:
+                        return f"{self.name}: 'Alone, but sometimes with Mother or Nyx she's kind of cool.'"
