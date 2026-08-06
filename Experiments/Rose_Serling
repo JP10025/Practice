@@ -1,6 +1,6 @@
 class Experiment:
     def __init__(self):
-        self.name = "Rose Serling"
+        self.name = "Experiment 185"
 
         # Emotions
         self.anger = 5
