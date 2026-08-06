@@ -81,11 +81,11 @@ class Experiment:
                     if self.anger or self.sadness <= 24:
                         return f"{self.name}: 'I have many abilities. My main one is my cocoons'"
         
-                if q == "What triggers your fear, anger, or distress?":
-                    if self.anger or self.sadness >= 25:
-                        return f"{self.name}: 'The Guards.'"
-                    if self.anger or self.sadness <= 24:
-                        return f"{self.name}: 'When Dr. Nathal is not around or is hurt.'"   
+            if q == "what triggers your fear, anger, or distress":
+                if self.anger >= 25 or self.sadness >= 25:
+                    return f"{self.name}: 'The Guards.'"
+                if self.anger <= 24 or self.sadness <= 24:
+                    return f"{self.name}: 'When Dr. Nathal is not around or is hurt.'"   
         
                 if q == "Do you prefer to be alone or with others?":
                     if self.anger or self.sadness >= 25:
