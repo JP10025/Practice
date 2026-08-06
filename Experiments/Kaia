@@ -1,0 +1,97 @@
+class Experiment:
+    def __init__(self):
+        self.name = "Experiment 193"
+
+        self.anger = 15
+        self.sadness = 0
+
+    def apply_emotion_change(self, question):
+        q = question.lower()
+
+        if q == "How are you?":
+            self.anger = 0
+            self.sadness = 0
+        elif q == "How would you feel about changes?":
+            self.anger += 2
+            self.sadness = 0
+        elif q == "What do you think about the researchers?":
+            self.anger += 4
+            self.sadness = 0
+        elif q == "What do you think about the experiments?":
+            self.anger -= 5
+            self.sadness -= 2
+        elif q == "How did you end up here?":
+            self.anger += 10
+            self.sadness = 0
+        elif q == "What makes you feel safe?":
+            self.anger -= 2
+            self.sadness = 0
+        elif q == "What are your abilities?":
+            self.anger -= 1
+            self.sadness = 0
+        elif q == "What triggers your fear, anger, or distress?":
+            self.anger += 5
+            self.sadness = 0
+        elif q == "Do you prefer to be alone or with others?":
+            self.anger -= 2
+            self.sadness = 0
+
+        self.anger = max(0, min(100, self.anger))
+        self.sadness = max(0, min(100, self.sadness))
+
+        def respond_to_question(self, question):
+                q = question.lower()
+        
+                if q == "How are you?":
+                    if self.anger or self.sadness >= 40:
+                        return f"{self.name}: 'Alright.'"
+                    if self.anger or self.sadness <= 39:
+                        return f"{self.name}: 'Doing better now that your here.'"
+        
+                if q == "How would you feel about changes?":
+                    if self.anger or self.sadness >= 40:
+                        return f"{self.name}: 'Depends on the changes.'"
+                    if self.anger or self.sadness <= 39:
+                        return f"{self.name}: 'I don't like most changes, but if there was changes I would want it would be to get better heaters.'"
+        
+                if q == "What do you think about the researchers?":
+                    if self.anger or self.sadness >= 40:
+                        return f"{self.name}: 'Hate them.'"
+                    if self.anger or self.sadness <= 39:
+                        return f"{self.name}: 'I don't like them at all. Your not too bad.. we'll see though.'"
+        
+                if q == "What do you think about the experiments?":
+                    if self.anger or self.sadness >= 40:
+                        return f"{self.name}: 'Sweethearts.'"
+                    if self.anger or self.sadness <= 39:
+                        return f"{self.name}: 'Most of the experiments I know are sweethearts. They all have one thing in common though. They all are attached to a 'Mother,' she isn't bad honestly I wonder why they call her Mother though. But either way she's really.. sweet.'"
+        
+                if q == "How did you end up here?":
+                    if self.anger or self.sadness >= 40:
+                        return f"{self.name}: 'Betrayal.'"
+                    if self.anger or self.sadness <= 39:
+                        return f"{self.name}: 'I used to work as a researcher, until my coworkers betrade me and turned me into this. I guess it was my hatered for them. Made me a devil.'"  
+        
+                if q == "What makes you feel safe?":
+                    if self.anger or self.sadness >= 40:
+                        return f"{self.name}: '...'"
+                    if self.anger or self.sadness <= 39:
+                        return f"{self.name}: 'Warmth.'"
+        
+                if q == "What are your abilities?":
+                    if self.anger or self.sadness >= 40:
+                        return f"{self.name}: 'Heat~ I can make things hot.'"
+                    if self.anger or self.sadness <= 39:
+                        return f"{self.name}: 'When touching someone I can heat up there blood or body. So they could melt or there blood could boid and they explode from the inside.'"    
+        
+                if q == "What triggers your fear, anger, or distress?":
+                    if self.anger or self.sadness >= 40:
+                        return f"{self.name}: ''"
+                    if self.anger or self.sadness <= 39:
+                        return f"{self.name}: ''"   
+        
+                if q == "Do you prefer to be alone or with others?":
+                    if self.anger or self.sadness >= 40:
+                        return f"{self.name}: ''"
+                    if self.anger or self.sadness <= 39:
+                        return f"{self.name}: ''"
